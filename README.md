@@ -1,77 +1,32 @@
 # OTShield
 
-**Industrial Network Segmentation & Security Validation Platform**
+A lab for OT segmentation policy. Model a network as zones, assets and allow or deny rules, then watch a gateway enforce those rules against real TCP connections, and check for every rule whether the decision, the log and the device's own receipt agree.
 
-OTShield models an industrial (OT/ICS) network as security zones, conduits and policies, enforces the policies at a
-gateway inside an isolated virtual lab, and checks each rule with a real TCP connection. It runs natively on Windows
-with Python. No Linux, Docker or real industrial hardware is needed.
+Everything runs on loopback with simulated assets. Nothing touches a real network.
 
-> Educational demonstration. The gateway is an application-level enforcement point on loopback. It is not a production
-> firewall, a VLAN or a switch configuration. ISA/IEC 62443 zones and conduits are a design reference only; no
-> compliance or certification is claimed. All assets are simulated.
+## Try it in five minutes
 
-## What it does
+1. **Network Topology.** See the five zones and the paths between them.
+2. **Validation Lab.** Run S01, HMI to PLC 01. It is allowed, and the PLC records a receipt.
+3. Run S03, IT workstation to PLC 01. P-030 denies it, and the PLC records nothing.
+4. **Change a policy and retest.** Disable P-010, run S01 again and watch it get denied. Restore the baseline afterwards.
+5. **Reports.** Generate the PDF.
 
-- **Virtual OT lab:** 9 simulated assets in 5 zones, 12 TCP services, all bound to 127.0.0.1.
-- **Policy engine:** priority order, deny wins at equal priority, deny by default, full decision trace.
-- **Policy Enforcement Gateway:** identifies the source from its TCP address, forwards only allowed requests, logs all.
-- **Validation:** 14 scenarios. A test passes only if the decision, the log and the device's own receipt agree.
-- **Analysis:** 15 rule-base checks, including conflicts, shadowed rules and indirect IT-to-PLC paths.
-- **Dashboard:** 11 Streamlit pages with topology, policy editing, guided demo, logs and reports.
-- **Reports:** Markdown and PDF, generated from the live database.
+## How enforcement works
 
-## Architecture
+The gateway sits between the simulated assets on loopback. It identifies the source from its TCP address, matches the request against the policy set, forwards only what is permitted and logs every attempt, allowed or denied.
 
-![Architecture](docs/diagrams/architecture.png)
+Policy evaluation is explicit: policies have a priority order, deny wins at equal priority, and the default is deny. Every decision carries a trace of which rule matched, so a result can be explained rather than only observed.
 
-Mermaid sources: [architecture.mmd](docs/diagrams/architecture.mmd),
-[zones_conduits.mmd](docs/diagrams/zones_conduits.mmd). Rule evaluation is specified in
-[POLICY_EVALUATION.md](docs/POLICY_EVALUATION.md).
+A validation run counts as a pass only when three things agree: the gateway's decision, the gateway's log, and the receiving device's own record of the connection.
 
-**Stack:** Python 3.11, Streamlit, Plotly, NetworkX, Pandas, Pydantic, SQLite, ReportLab, Pytest.
+## The lab network
 
-## Install
+Nine simulated assets in five zones (enterprise IT, OT DMZ, SCADA, industrial control, engineering), all bound to loopback addresses through source aliases, with 18 seeded policies and the expected baseline flows between the assets.
 
-Needs Windows 10/11 and Python 3.11 or 3.12 with the `py` launcher.
+Protocols are simulated at message level: there is no real Modbus or S7 framing, and only TCP services are modelled.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
-powershell -ExecutionPolicy Bypass -File scripts\verify_environment.ps1
-```
-
-Setup creates `.venv` in the project folder and installs the pinned dependencies there. Nothing is installed globally
-and no firewall setting is changed.
-
-## Run
-
-```powershell
-.\start.bat
-```
-
-Open <http://localhost:8501>. Press Ctrl+C to stop the dashboard and the lab.
-
-| Command | Purpose |
-|---|---|
-| `.venv\Scripts\python.exe run.py --check` | Check the environment |
-| `.venv\Scripts\python.exe run.py --validate` | Run all scenarios without the dashboard |
-| `.venv\Scripts\python.exe run.py --analyze` | Run the policy analysis |
-| `.venv\Scripts\python.exe run.py --report` | Generate the Markdown and PDF report |
-| `.venv\Scripts\python.exe run.py --reset` | Restore the baseline (takes a backup first) |
-| `.venv\Scripts\python.exe run.py --stop` | Stop the dashboard and the lab |
-
-If a port is taken, set `OTSHIELD_DASHBOARD_PORT`, `OTSHIELD_GATEWAY_PORT` and `OTSHIELD_DEVICE_PORT_BASE` first.
-
-## Five-minute demo
-
-1. **Network Topology:** look at the zones and the paths between them.
-2. **Validation Lab:** run S01 (HMI to PLC 01). It is allowed, and the PLC records a receipt.
-3. Run S03 (IT workstation to PLC 01). It is denied by P-030, and the PLC records nothing.
-4. **Policy change & retest:** disable P-010, run S01 again and see it denied. Restore the baseline.
-5. **Reports:** generate the PDF.
-
-The longer walkthrough is in [LOCAL_DEMO_GUIDE.md](docs/portfolio/demo/LOCAL_DEMO_GUIDE.md).
-
-## Validation scenarios
+## The fourteen scenarios
 
 | ID | Connection | Expected |
 |---|---|---|
@@ -87,30 +42,51 @@ The longer walkthrough is in [LOCAL_DEMO_GUIDE.md](docs/portfolio/demo/LOCAL_DEM
 | S10 | Policy change and retest | Allow, deny, allow |
 | S11 to S14 | Jump server to PLC, SCADA to PLC 01, IT to portal, historian to DMZ | Allow |
 
-## Tests
+## Policy analysis
+
+Fifteen checks run over the rule base: conflicts, shadowed rules, broad permissions, unnecessary exposure, segmentation weaknesses and indirect IT to PLC paths. Findings are configuration observations, not claims of exploitable vulnerabilities. When a validation run actually exercised the affected policy, the finding says so.
+
+## Install and run
+
+Needs Windows 10 or 11 and Python 3.11 or 3.12 with the `py` launcher.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\run_tests.ps1
-powershell -ExecutionPolicy Bypass -File scripts\final_validation.ps1
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+powershell -ExecutionPolicy Bypass -File scripts\verify_environment.ps1
+.\start.bat
 ```
 
-The second command also runs the 26-item acceptance test against the real application. It **resets the demo database**
-(a backup is taken first). Latest recorded results: [TEST_REPORT.md](reports/TEST_REPORT.md) and
-[END_TO_END_TEST_REPORT.md](reports/END_TO_END_TEST_REPORT.md).
+Setup creates `.venv` in the project folder and installs the pinned dependencies there. Nothing is installed globally and no firewall setting is changed.
 
-## Reports
+Open <http://localhost:8501>. Press Ctrl+C to stop the dashboard and the lab.
+
+| Command | Purpose |
+|---|---|
+| `.venv\Scripts\python.exe run.py --check` | Check the environment |
+| `.venv\Scripts\python.exe run.py --validate` | Run all scenarios without the dashboard |
+| `.venv\Scripts\python.exe run.py --analyze` | Run the policy analysis |
+| `.venv\Scripts\python.exe run.py --report` | Generate the Markdown and PDF report |
+| `.venv\Scripts\python.exe run.py --reset` | Restore the baseline, after taking a backup |
+| `.venv\Scripts\python.exe run.py --stop` | Stop the dashboard and the lab |
+
+If a port is taken, set `OTSHIELD_DASHBOARD_PORT`, `OTSHIELD_GATEWAY_PORT` and `OTSHIELD_DEVICE_PORT_BASE` first.
+
+## What this is not
+
+- Not a production firewall, VLAN or switch configuration. The gateway is an application-level enforcement point on loopback.
+- ISA/IEC 62443 zones and conduits are a design reference. No compliance or certification is claimed.
+- Source identity relies on loopback addresses, which any local process could use.
+- Passing the scenarios shows that the configured policy logic works. It says nothing about the security of a real plant.
+
+## Reports and documentation
 
 - [Technical report (PDF)](reports/OTShield_Technical_Report.pdf)
+- [Test report](reports/TEST_REPORT.md) and [end-to-end report](reports/END_TO_END_TEST_REPORT.md)
+- [Policy evaluation](docs/POLICY_EVALUATION.md): matching order and a worked example
+- [Local demo guide](docs/portfolio/demo/LOCAL_DEMO_GUIDE.md): the longer walkthrough
 - [Security review](docs/SECURITY_REVIEW.md)
+- [Contributing](CONTRIBUTING.md)
 
-## Known limitations
+## License
 
-- Protocols are simulated at message level; there is no real Modbus or S7 framing.
-- Only TCP services are modelled.
-- Source identity relies on loopback addresses, which any local process could use.
-- Results show that the configured policy logic works. They say nothing about the security of a real plant.
-
-## Safety
-
-The lab only uses loopback addresses. It does not scan networks, contact industrial devices or change Windows Firewall
-settings. Do not use it to make security decisions for a live system.
+[MIT](LICENSE)
