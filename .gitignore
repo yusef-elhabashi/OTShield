@@ -1,0 +1,24 @@
+# Environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime data (generated locally; never commit)
+data/database/*.db
+data/database/*.db-wal
+data/database/*.db-shm
+data/backups/
+data/lab_state.json
+data/app_state.json
+logs/
+reports/junit.xml
+media/work/
+media/*.mp4
+final_delivery/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

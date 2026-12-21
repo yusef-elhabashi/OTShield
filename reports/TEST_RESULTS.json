@@ -1,0 +1,764 @@
+{
+  "timestamp": "2026-12-19 00:21:10",
+  "duration_s": 64.0,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "total": 92,
+  "passed": 92,
+  "failed": 0,
+  "skipped": 0,
+  "pass_percentage": 100.0,
+  "by_layer": {
+    "unit": {
+      "total": 41,
+      "passed": 41
+    },
+    "integration": {
+      "total": 34,
+      "passed": 34
+    },
+    "end_to_end": {
+      "total": 17,
+      "passed": 17
+    }
+  },
+  "pytest_exit_code": 0,
+  "cases": [
+    {
+      "name": "test_scenario[S01]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.211,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S02]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.179,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S03]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.177,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S04]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.139,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S05]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.143,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S06]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.177,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S07]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.156,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S08]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.153,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S09]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.148,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S11]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.15,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S12]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.198,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S13]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.169,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario[S14]",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.166,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_scenario10_policy_modification_and_restore",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.266,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_full_workflow_and_metrics",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 1.156,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_misconfiguration_is_caught_by_validation",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.72,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_demo_reset_restores_baseline",
+      "classname": "tests.end_to_end.test_scenarios_e2e",
+      "layer": "end_to_end",
+      "time_s": 0.888,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_lab_starts_all_services_on_loopback_only",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.123,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_gateway_refuses_non_loopback_bind",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.095,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_allowed_connection_reaches_destination",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.169,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_denied_connection_never_reaches_destination",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.142,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_decision_logging",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.16,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_unknown_source_identity",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.138,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_identity_spoofing_is_denied",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.137,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_claimed_identity_fallback_when_aliases_disabled",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.183,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_malformed_and_unsupported_messages",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.164,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_admin_requires_token",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.178,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_policy_modification_changes_runtime_behaviour",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.232,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_new_asset_and_zone_management_with_service_sync",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 0.225,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_allowed_but_service_down_is_reported",
+      "classname": "tests.integration.test_gateway_lab",
+      "layer": "integration",
+      "time_s": 2.223,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_lab_of_another_instance_is_not_reported_as_ours",
+      "classname": "tests.integration.test_launcher_safety",
+      "layer": "integration",
+      "time_s": 0.198,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_stop_lab_leaves_another_instance_running",
+      "classname": "tests.integration.test_launcher_safety",
+      "layer": "integration",
+      "time_s": 0.155,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_start_lab_reports_occupied_gateway_port",
+      "classname": "tests.integration.test_launcher_safety",
+      "layer": "integration",
+      "time_s": 0.654,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_unrelated_pid_is_not_recognised_as_dashboard",
+      "classname": "tests.integration.test_launcher_safety",
+      "layer": "integration",
+      "time_s": 1.331,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_ports_can_be_overridden_by_environment",
+      "classname": "tests.integration.test_launcher_safety",
+      "layer": "integration",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_lab_process_start_validate_stop",
+      "classname": "tests.integration.test_process_and_reports",
+      "layer": "integration",
+      "time_s": 4.738,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_persistence_across_connections",
+      "classname": "tests.integration.test_process_and_reports",
+      "layer": "integration",
+      "time_s": 0.176,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_report_generation",
+      "classname": "tests.integration.test_process_and_reports",
+      "layer": "integration",
+      "time_s": 1.066,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_normal_mode_offers_editing",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 8.021,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[overview]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.32,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[demo]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 4.39,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[topology]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.281,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[zones]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.257,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[assets]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.276,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[policies]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.28,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[analysis]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.321,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[validation]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 4.278,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[logs]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.285,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_has_no_edit_controls[reports]",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.37,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_settings_url_falls_back_to_overview",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 2.357,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_public_mode_hides_local_paths",
+      "classname": "tests.integration.test_public_mode",
+      "layer": "integration",
+      "time_s": 4.447,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_baseline_findings_are_limited_and_honest",
+      "classname": "tests.unit.test_analyzer",
+      "layer": "unit",
+      "time_s": 0.116,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_misconfig_pack_detected",
+      "classname": "tests.unit.test_analyzer",
+      "layer": "unit",
+      "time_s": 0.111,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_shadow_coverage_logic",
+      "classname": "tests.unit.test_analyzer",
+      "layer": "unit",
+      "time_s": 0.104,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_insecure_default_and_missing_unknown_deny",
+      "classname": "tests.unit.test_analyzer",
+      "layer": "unit",
+      "time_s": 0.107,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_finding_fields_complete",
+      "classname": "tests.unit.test_analyzer",
+      "layer": "unit",
+      "time_s": 0.111,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_multi_hop_reachability_uses_engine_decisions",
+      "classname": "tests.unit.test_analyzer",
+      "layer": "unit",
+      "time_s": 0.11,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_schema_and_seed",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.09,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_initialize_idempotent",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.099,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_crud_and_dependency_validation",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.094,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_asset_crud_services_and_dependencies",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.094,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_duplicate_logical_ip_rejected",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.091,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_conduit_crud",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.101,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_policy_crud_and_audit_before_after",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.1,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_restore_baseline_policies",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.11,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_backup_restore_and_reset",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.165,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_metrics_empty_are_zero_not_fabricated",
+      "classname": "tests.unit.test_database",
+      "layer": "unit",
+      "time_s": 0.09,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_valid_and_id_normalized",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_rejects_bad_ids[]",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_rejects_bad_ids[a]",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_rejects_bad_ids[bad id]",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_rejects_bad_ids[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_rejects_bad_ids[-LEAD]",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_zone_rejects_bad_type_and_sl",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_asset_valid",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_asset_rejects_invalid_ip_and_non_loopback_alias",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_service_tcp_only_and_port_range",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_conduit_validation",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_policy_defaults_and_validation",
+      "classname": "tests.unit.test_models",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_default_deny_when_no_rule",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_default_action_configurable",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_specific_allow_matches",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_port_mismatch_falls_to_default",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_priority_lower_number_wins",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_deny_overrides_at_equal_priority",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_disabled_rules_ignored",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_deterministic_regardless_of_input_order",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_unknown_source_semantics",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_protocol_any_and_zone_selectors",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_baseline_policy_decisions",
+      "classname": "tests.unit.test_policy_engine",
+      "layer": "unit",
+      "time_s": 0.001,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_report_blocks_cover_all_sections",
+      "classname": "tests.unit.test_report_data",
+      "layer": "unit",
+      "time_s": 0.095,
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_report_states_no_results_when_none",
+      "classname": "tests.unit.test_report_data",
+      "layer": "unit",
+      "time_s": 0.096,
+      "status": "passed",
+      "detail": ""
+    }
+  ]
+}

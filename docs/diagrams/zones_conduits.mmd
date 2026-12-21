@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph Z1[Z1 Enterprise IT - L4]
+    IT[IT-WS-01]; EC[ENT-CLIENT-01]
+  end
+  subgraph Z2[Z2 OT DMZ - L3.5]
+    JS[DMZ-JUMP-01]; DS[DMZ-SVC-01]
+  end
+  subgraph Z3[Z3 SCADA / Supervisory - L2]
+    SC[SCADA-SRV-01]; HMI[HMI-01]
+  end
+  subgraph Z5[Z5 Engineering]
+    EW[ENG-WS-01]
+  end
+  subgraph Z4[Z4 Industrial Control - L1]
+    P1[PLC-01]; P2[PLC-02]
+  end
+  IT -- C-ENT-DMZ TCP/443 --> JS
+  EW -- C-ENG-DMZ TCP/3389 --> JS
+  JS -- C-DMZ-CTRL TCP/102 --> P1
+  HMI -- C-SCADA-CTRL TCP/502 --> P1
+  SC -- C-SCADA-CTRL TCP/502 --> P1
+  SC -- C-SCADA-CTRL TCP/502 --> P2
+  SC -- C-SCADA-DMZ TCP/443 --> DS
+  IT -. DENY P-030 .-x P1
+  P1 -. DENY P-031 .-x IT
+  EW -. DENY P-032 .-x P1

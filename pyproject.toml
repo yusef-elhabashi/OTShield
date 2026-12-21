@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "otshield"
+version = "1.0.0"
+description = "Industrial Network Segmentation & Security Validation Platform (educational OT/ICS demo, Windows-native)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "streamlit==1.68.0",
+    "pandas==3.1.2",
+    "plotly==7.2.0",
+    "networkx==3.6.1",
+    "pydantic==2.14.4",
+    "reportlab==5.1.3",
+    "pillow==13.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pytest-timeout==2.4.0"]
+media = ["playwright==1.66.1", "imageio-ffmpeg==0.8.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+timeout = 120
+addopts = "-q"

@@ -1,0 +1,12 @@
+flowchart LR
+  UI[Streamlit Dashboard] --> VE[Validation Engine]
+  VE --> TG[Traffic Generator<br/>bind 127.x alias]
+  TG -- real TCP --> PEG{{Policy Enforcement Gateway<br/>127.0.0.1:47100}}
+  PEG -- evaluate --> PE[Policy Engine<br/>priority / deny-overrides / default deny]
+  PEG -- ALLOW: forward --> DEV[Simulated device listeners<br/>127.0.0.1:472xx]
+  PEG -. DENY: never connects .-> DEV
+  PEG -- attempt + decision + trace --> DB[(SQLite)]
+  DEV -- own receipts --> DB
+  VE -- evidence checks --> DB
+  AN[Misconfiguration Analyzer] --> DB
+  RP[Reporting Engine] --> DB

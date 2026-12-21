@@ -1,0 +1,241 @@
+{
+  "timestamp": "2026-12-19 00:23:10",
+  "total": 26,
+  "passed": 26,
+  "items": [
+    {
+      "id": "AT-01",
+      "description": "Application starts successfully (start.bat)",
+      "expected": "Dashboard HTTP 200 on http://localhost:8511 and lab ping OK",
+      "actual": "dashboard + lab up",
+      "result": "PASS",
+      "evidence": "http://localhost:8511",
+      "timestamp": "2026-12-19T00:22:24"
+    },
+    {
+      "id": "AT-02",
+      "description": "Database initializes correctly",
+      "expected": "schema v1, foreign keys on",
+      "actual": "schema v1",
+      "result": "PASS",
+      "evidence": "D:\\OTShield\\data\\database\\otshield.db",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-03",
+      "description": "Baseline zones load",
+      "expected": "5 zones",
+      "actual": "5 zones",
+      "result": "PASS",
+      "evidence": "Z1-ENT, Z2-DMZ, Z3-SCADA, Z4-CTRL, Z5-ENG",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-04",
+      "description": "Baseline assets load",
+      "expected": "9 simulated assets",
+      "actual": "9 assets",
+      "result": "PASS",
+      "evidence": "ENT-CLIENT-01, IT-WS-01, DMZ-JUMP-01, DMZ-SVC-01, HMI-01, SCADA-SRV-01, PLC-01, PLC-02, ENG-WS-01",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-05",
+      "description": "Topology is generated correctly",
+      "expected": ">= 7 policy edges derived from DB",
+      "actual": "7 edges, 20 traces",
+      "result": "PASS",
+      "evidence": "{\"validated\": 0, \"allowed\": 7, \"blocked\": 0, \"violation\": 0, \"disabled\": 0}",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-06",
+      "description": "Policies load correctly",
+      "expected": "12 baseline policies",
+      "actual": "12 policies",
+      "result": "PASS",
+      "evidence": "P-001, P-030, P-031, P-032, P-010, P-011, P-012, P-020, P-021, P-022, P-023, P-090",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-07",
+      "description": "Gateway starts correctly",
+      "expected": "admin ping OK on 127.0.0.1",
+      "actual": "gateway 127.0.0.1:47110",
+      "result": "PASS",
+      "evidence": "{\"requests\": 0, \"allowed\": 0, \"denied\": 0, \"started_at\": \"2026-12-18T22:22:27.675+00:00\"}",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-08",
+      "description": "Virtual services start correctly",
+      "expected": "12/12 listeners reachable",
+      "actual": "12/12 device listeners accepting on 127.0.0.1",
+      "result": "PASS",
+      "evidence": "DMZ-JUMP-01:443->47300, DMZ-JUMP-01:3389->47301, DMZ-SVC-01:443->47302, ENG-WS-01:3389->47303, ENT-CLIENT-01:443->47304, HMI-01:8080->47305, IT-WS-01:445->47306, PLC-01:102->47307, PLC-01:502->47308, PLC-02:102->47309, PLC-02:502->47310, SCADA-SRV-01:4840->47311",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-09",
+      "description": "Authorized HMI-to-PLC traffic succeeds",
+      "expected": "ALLOW via P-010, PLC receipt",
+      "actual": "ALLOW via P-010; destination receipts=1; PASS",
+      "result": "PASS",
+      "evidence": "request S01-F889943FDE / validation_results.id=253",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-10",
+      "description": "Authorized SCADA-to-PLC traffic succeeds",
+      "expected": "ALLOW via P-012, PLC receipt",
+      "actual": "ALLOW via P-012; destination receipts=1; PASS",
+      "result": "PASS",
+      "evidence": "request S02-BD83F12259 / validation_results.id=254",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-11",
+      "description": "Unauthorized IT-to-PLC traffic is denied",
+      "expected": "DENY via P-030, no receipt",
+      "actual": "DENY via P-030; destination receipts=0; PASS",
+      "result": "PASS",
+      "evidence": "request S03-DA96F64173 / validation_results.id=255",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-12",
+      "description": "Unauthorized PLC-to-IT traffic is denied",
+      "expected": "DENY via P-031, no receipt",
+      "actual": "DENY via P-031; destination receipts=0; PASS",
+      "result": "PASS",
+      "evidence": "request S04-B5FEF6C7C2 / validation_results.id=256",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-13",
+      "description": "Direct Engineering-to-PLC traffic is denied",
+      "expected": "DENY via P-032, no receipt",
+      "actual": "DENY via P-032; destination receipts=0; PASS",
+      "result": "PASS",
+      "evidence": "request S05-EB27CBF44F / validation_results.id=257",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-14",
+      "description": "Authorized Engineering-to-DMZ traffic succeeds",
+      "expected": "ALLOW via P-021, receipt",
+      "actual": "ALLOW via P-021; destination receipts=1; PASS",
+      "result": "PASS",
+      "evidence": "request S06-021B252808 / validation_results.id=258",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-15",
+      "description": "Unknown asset traffic is denied",
+      "expected": "DENY via P-001, source UNKNOWN",
+      "actual": "DENY via P-001; destination receipts=0; PASS",
+      "result": "PASS",
+      "evidence": "request S07-275434D0DD / validation_results.id=259",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-16",
+      "description": "Wrong service or port is denied",
+      "expected": "DENY (default), no receipt",
+      "actual": "DENY via DEFAULT; destination receipts=0; PASS",
+      "result": "PASS",
+      "evidence": "request S08-8091009472 / validation_results.id=260",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-17",
+      "description": "Default-deny behavior works",
+      "expected": "DENY with no matching rule",
+      "actual": "DENY via DEFAULT; destination receipts=0; PASS",
+      "result": "PASS",
+      "evidence": "request S09-760208DE91 / validation_results.id=261",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-18",
+      "description": "Policy changes affect actual test results",
+      "expected": "ALLOW -> DENY (P-010 disabled) -> ALLOW (restored)",
+      "actual": "before:ALLOW -> after_change:DENY -> after:ALLOW",
+      "result": "PASS",
+      "evidence": "run 232",
+      "timestamp": "2026-12-19T00:22:31"
+    },
+    {
+      "id": "AT-19",
+      "description": "Policy conflict detection works",
+      "expected": "CONFLICT finding for P-012/P-903",
+      "actual": "1 CONFLICT finding(s): ['P-012', 'P-903']",
+      "result": "PASS",
+      "evidence": "misconfiguration pack loaded, analysed, baseline restored",
+      "timestamp": "2026-12-19T00:22:32"
+    },
+    {
+      "id": "AT-20",
+      "description": "Shadowed rule detection works",
+      "expected": "SHADOWED finding for P-904 (by P-030)",
+      "actual": "1 SHADOWED finding(s): ['P-904', 'P-030']",
+      "result": "PASS",
+      "evidence": "misconfiguration pack loaded, analysed, baseline restored",
+      "timestamp": "2026-12-19T00:22:32"
+    },
+    {
+      "id": "AT-21",
+      "description": "All decisions are logged",
+      "expected": "every attempt has a decision record",
+      "actual": "16 attempts, 16 decision records, 0 without decision",
+      "result": "PASS",
+      "evidence": "connection_attempts JOIN policy_decisions",
+      "timestamp": "2026-12-19T00:22:32"
+    },
+    {
+      "id": "AT-22",
+      "description": "All validation results are persisted",
+      "expected": ">= 16 passing rows (13 single + 3 S10 phases)",
+      "actual": "16 validation_results rows (16 passing) read from a fresh connection",
+      "result": "PASS",
+      "evidence": "D:\\OTShield\\data\\database\\otshield.db",
+      "timestamp": "2026-12-19T00:22:32"
+    },
+    {
+      "id": "AT-23",
+      "description": "Dashboard displays actual results",
+      "expected": "dashboard value == database value",
+      "actual": "Overview shows 7 blocked (DB: 7); logs page: '16 of 16 records. 'peer_address' is the actual TCP source ad'",
+      "result": "PASS",
+      "evidence": "headless Edge against http://localhost:8511",
+      "timestamp": "2026-12-19T00:22:32"
+    },
+    {
+      "id": "AT-24",
+      "description": "PDF report generation works",
+      "expected": "valid PDF with live results",
+      "actual": "3150160 bytes PDF; 14/14 scenarios passed; 4 findings",
+      "result": "PASS",
+      "evidence": "D:\\OTShield\\reports\\OTShield_Technical_Report.pdf",
+      "timestamp": "2026-12-19T00:22:52"
+    },
+    {
+      "id": "AT-25",
+      "description": "Application can shut down cleanly",
+      "expected": "lab and dashboard ports closed",
+      "actual": "lab stopped=True, dashboard stopped=True",
+      "result": "PASS",
+      "evidence": "[run] database D:\\OTShield\\data\\database\\otshield.db schema v1 | [run] dashboard (pid 11332) stopped | [run] lab: {'stopped': True, 'graceful': True}",
+      "timestamp": "2026-12-19T00:22:54"
+    },
+    {
+      "id": "AT-26",
+      "description": "Demo reset restores the baseline configuration",
+      "expected": "baseline policies only, results cleared",
+      "actual": "12 baseline policies, 0 results after reset",
+      "result": "PASS",
+      "evidence": "[run] demo reset complete; backup D:\\OTShield\\data\\backups\\otshield_pre_reset_20261219_002309_903804.db; counts {'zones': 5, 'assets': 9, 'conduits': 5, 'policies': 12, 'connection_attempts': 0, 'vali",
+      "timestamp": "2026-12-19T00:23:07"
+    }
+  ]
+}

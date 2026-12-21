@@ -1,0 +1,14 @@
+# OTShield - pinned dependencies (install into .venv only: scripts\setup.ps1)
+streamlit==1.68.0
+pandas==3.1.2
+plotly==7.2.0
+networkx==3.6.1
+pydantic==2.14.4
+reportlab==5.1.3
+pillow==13.0.0
+pytest==9.2.0
+pytest-timeout==2.4.0
+# media tooling (screenshots / video): Playwright drives the installed Microsoft Edge, ffmpeg is bundled in imageio-ffmpeg
+playwright==1.66.1
+imageio-ffmpeg==0.8.2
+pymupdf==2.3

@@ -1,0 +1,9 @@
+{
+  "bind_host": "127.0.0.1",
+  "gateway_port": 47100,
+  "device_port_base": 47200,
+  "connect_timeout_s": 3.0,
+  "use_loopback_source_aliases": true,
+  "dashboard_port": 8501,
+  "log_level": "INFO"
+}
