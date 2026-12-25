@@ -4,7 +4,9 @@ A lab for OT segmentation policy. Model a network as zones, assets and allow or 
 
 Everything runs on loopback with simulated assets. Nothing touches a real network.
 
-**Demo video:** a three-minute walkthrough of the tool, from the topology through a validation run and a policy change to the report ([watch it](https://github.com/yusef-elhabashi/OTShield/releases/tag/v1.0.0)).
+**Demo video:** a three-minute walkthrough of the tool, from the topology through a validation run and a policy change to the report.
+
+https://github.com/user-attachments/assets/9cc6adab-a66d-4f73-821f-c27aa8ea14e9
 
 ## Try it in five minutes
 
